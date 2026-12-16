@@ -5,6 +5,9 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install --no-audit --no-fund
 
+ARG VITE_APP_VERSION=1.0.0
+ENV VITE_APP_VERSION=${VITE_APP_VERSION}
+
 COPY index.html vite.config.js ./
 COPY src ./src
 RUN npm run build
