@@ -1,26 +1,25 @@
-[INFO]  Starting TaskFlow (SSED-ESE-Mock) Verification Framework v2.3.0-localhost (run=ssed-verify-20261216-200731)
+[INFO]  Starting TaskFlow (SSED-ESE-Mock) Verification Framework v2.3.0-localhost (run=ssed-verify-20261216-201004)
 [INFO]  Suites=lab3 | Destructive=false | Strict=true | Timeout=90s
 
 ======================================================================
   SUITE 3: Lab 3 — Terraform Declarative IaC Provisioning
 ======================================================================
-  [PASS] TC3.1  ( 2/ 2 pts |  3284ms) Terraform files present & pass strict HCL formatting check
+  [PASS] TC3.1  ( 2/ 2 pts |  3343ms) Terraform files present & pass strict HCL formatting check
          | Found 4 .tf files; HCL formatting valid
-  [PASS] TC3.2  ( 2/ 2 pts |   452ms) Zero hardcoded secrets/keys & state excluded via .gitignore
+  [PASS] TC3.2  ( 2/ 2 pts |   454ms) Zero hardcoded secrets/keys & state excluded via .gitignore
          | Zero hardcoded secrets detected in Terraform configs
-  [PASS] TC3.3  ( 3/ 3 pts | 10392ms) Terraform init & validate pass with 0 errors
+  [PASS] TC3.3  ( 3/ 3 pts | 31161ms) Terraform init & validate pass with 0 errors
          | terraform validate passed (0 errors)
-  [PASS] TC3.4  ( 3/ 3 pts |   207ms) HCL defines provider, compute/container, network, tags & out
+  [PASS] TC3.4  ( 3/ 3 pts |   873ms) HCL defines provider, compute/container, network, tags & out
          | HCL covers provider, compute/container, network/firewall, tags/labels, and output
-  [FAIL] TC3.5  ( 0/ 3 pts |  7903ms) Idempotency check: terraform plan returns exit code 0
-         ↳ ASSERTION FAILED: Terraform plan is not idempotent or errored (exit_code=1; expected 0 = zero drift) (expected='0', actual='1') 
-         | ASSERTION FAILED: Terraform plan is not idempotent or errored (exit_code=1; expected 0 = zero drift) (expected='0', actual='1')
-  [PASS] TC3.6  ( 2/ 2 pts |  3033ms) State tracks live resources (or verified clean destroy log)
+  [PASS] TC3.5  ( 3/ 3 pts | 16965ms) Idempotency check: terraform plan returns exit code 0
+         | Terraform plan returned exit code 0 (strictly idempotent, zero drift)
+  [PASS] TC3.6  ( 2/ 2 pts |  5045ms) State tracks live resources (or verified clean destroy log)
          | State tracks 10 live resources with valid endpoint output
 
 ======================================================================
-  FINAL VERIFICATION SCORECARD (ssed-verify-20261216-200731)
+  FINAL VERIFICATION SCORECARD (ssed-verify-20261216-201004)
 ======================================================================
-  Passed : 5   |   Failed : 1   |   Skipped : 0
-  Score  : 12 / 15 points (80%)
+  Passed : 6   |   Failed : 0   |   Skipped : 0
+  Score  : 15 / 15 points (100%)
 ======================================================================

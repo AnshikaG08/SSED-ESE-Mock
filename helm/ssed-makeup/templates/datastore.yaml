@@ -15,10 +15,12 @@ spec:
       labels:
         app: {{ include "ssed-makeup.fullname" . }}-postgres
     spec:
+      terminationGracePeriodSeconds: 2
       containers:
         - name: postgres
           image: {{ .Values.postgres.image }}
           imagePullPolicy: {{ .Values.postgres.pullPolicy }}
+          args: ["-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off"]
           ports:
             - containerPort: 5432
           envFrom:
@@ -36,8 +38,8 @@ spec:
           readinessProbe:
             exec:
               command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
-            initialDelaySeconds: 3
-            periodSeconds: 3
+            initialDelaySeconds: 2
+            periodSeconds: 2
       volumes:
         - name: pg-data
           emptyDir: {}

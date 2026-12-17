@@ -37,15 +37,15 @@ jwtSecret: taskflow_helm_local_dev_jwt_secret_change_in_prod
 resources:
   frontend:
     requests:
-      cpu: 50m
-      memory: 64Mi
+      cpu: 25m
+      memory: 32Mi
     limits:
       cpu: 200m
       memory: 128Mi
   backend:
     requests:
-      cpu: 100m
-      memory: 128Mi
+      cpu: 50m
+      memory: 64Mi
     limits:
       cpu: 500m
       memory: 256Mi
